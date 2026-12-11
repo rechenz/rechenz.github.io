@@ -60,12 +60,7 @@ type ContentCollection<T> = CollectionConfig<
 >;
 
 const postsCollection: ContentCollection<PostData> = defineCollection({
-	loader: glob({
-		pattern: "**/*.{md,mdx}",
-		base: "./src/content/posts",
-		// 不传 generateId，沿用 glob loader 的默认行为：
-		// id = 文件相对路径逐段 slug 化，因此分类目录会出现在文章 URL 里。
-	}),
+	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
 	schema: z.object({
 		title: z.string(),
 		published: z.date(),
