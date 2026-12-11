@@ -11,7 +11,7 @@ link:
     value: https://github.com/rechenz/weight-masking-experiment
   - label: 实验全记录
     icon: material-symbols:article
-    value: /post/权重约束训练实验/
+    value: /post/人工智能/权重约束训练实验/
 ---
 
 ## 想法从哪来

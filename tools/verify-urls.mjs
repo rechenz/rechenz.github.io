@@ -71,6 +71,21 @@ function toPath(url) {
   return decodeURIComponent(new URL(url).pathname);
 }
 
+/** 递归收集文章文件：文章按分类分目录存放，只扫顶层会漏光。 */
+function collectPostFiles(dir, acc = []) {
+  if (!existsSync(dir)) return acc;
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) {
+      collectPostFiles(full, acc);
+      continue;
+    }
+    if (!name.endsWith('.md') && !name.endsWith('.mdx')) continue;
+    acc.push(full);
+  }
+  return acc;
+}
+
 /** 扫描文章正文里的站内绝对引用，确认产物里真有对应文件。 */
 function checkStaticRefs() {
   const problems = [];
@@ -80,9 +95,9 @@ function checkStaticRefs() {
     return problems;
   }
   let checked = 0;
-  for (const name of readdirSync(POSTS_DIR)) {
-    if (!name.endsWith('.md') && !name.endsWith('.mdx')) continue;
-    const body = readFileSync(join(POSTS_DIR, name), 'utf8');
+  for (const full of collectPostFiles(POSTS_DIR)) {
+    const name = relative(POSTS_DIR, full).split(sep).join('/');
+    const body = readFileSync(full, 'utf8');
     const refs = [
       ...body.matchAll(/!?\[[^\]]*\]\((\/[^)\s]+)\)/g),
       ...body.matchAll(/(?:src|href)="(\/[^"]+)"/g)

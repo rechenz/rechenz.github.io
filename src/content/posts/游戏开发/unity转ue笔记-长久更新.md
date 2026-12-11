@@ -9,7 +9,7 @@ category: 游戏开发
 
 显然，作为vscode重度用户以及半个完美主义者，我完全忍受不了VS的低扩展性以及丑的要死的界面还有它的重量，但是vscode的C++扩展对于UE的支持就是一坨，C++扩展的intelligense会把整个UE库全部塞进去，先不说内存占用，就是内联建议都没我的copilot快，这纯扯淡，所以我们需要去自己寻找更优秀的方案。
 
-建议参考我的上一篇文章 [vscode进行UE开发配置指南](https://rechenz.github.io/post/%E4%BD%BF%E7%94%A8vscode%E8%BF%9B%E8%A1%8Cue%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97/)
+建议参考我的上一篇文章 [vscode进行UE开发配置指南](/post/游戏开发/使用vscode进行ue开发指南/)
 
 ## 代码踩坑(长期更新)
 

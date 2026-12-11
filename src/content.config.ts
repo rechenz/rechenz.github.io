@@ -63,9 +63,8 @@ const postsCollection: ContentCollection<PostData> = defineCollection({
 	loader: glob({
 		pattern: "**/*.{md,mdx}",
 		base: "./src/content/posts",
-		// 保留文件名原样作为 id：Astro 默认的 slug 化会吃掉 URL 里的 "+"，
-		// 导致旧地址 /post/oi回忆录+退役记/ 失效
-		generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/i, ""),
+		// 不传 generateId，沿用 glob loader 的默认行为：
+		// id = 文件相对路径逐段 slug 化，因此分类目录会出现在文章 URL 里。
 	}),
 	schema: z.object({
 		title: z.string(),
