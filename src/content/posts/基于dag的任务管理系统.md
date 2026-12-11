@@ -274,7 +274,7 @@ TaskEffect 和 TaskGoal 脚本都是作为纯粹的数据类存在，为了可�
 
 ## 附录
 
-[TaskManager](/code/TaskBasic.cs)
+[TaskManager](/code/TaskManager.cs)
 
 [TaskNode](/code/TaskNode.cs)
 
